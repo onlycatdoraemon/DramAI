@@ -1,0 +1,346 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background-color: #f0f0f0;
+    height: 100vh;
+}
+
+#app {
+    height: 100vh;
+}
+
+/* 仿微信样式 */
+.wechat-layout {
+    display: flex;
+    height: 100vh;
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 左侧边栏 */
+.sidebar {
+    width: 80px;
+    background: #2e2e2e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.sidebar-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    cursor: pointer;
+    color: #fff;
+    font-size: 24px;
+    transition: all 0.3s;
+}
+
+.sidebar-item.active {
+    background: #07c160;
+}
+
+.sidebar-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* 主内容区 */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* 对话列表区 */
+.conversation-list {
+    width: 300px;
+    border-right: 1px solid #e6e6e6;
+    background: #f7f7f7;
+    overflow-y: auto;
+}
+
+.conversation-item {
+    padding: 15px;
+    border-bottom: 1px solid #e6e6e6;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.conversation-item:hover {
+    background: #e6e6e6;
+}
+
+.conversation-item.active {
+    background: #d9d9d9;
+}
+
+.conversation-title {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.conversation-preview {
+    color: #666;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 对话详情区 */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid #e6e6e6;
+    background: #fff;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f0f0f0;
+}
+
+/* 自定义滚动条 */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 对话框自定义样式 - 确保居中但不影响按钮 */
+.character-info-dialog {
+  min-width: 300px;
+}
+
+.character-info-dialog .el-message-box__content {
+  padding: 20px;
+  text-align: center;
+}
+
+.character-info-dialog .el-message-box__content > div {
+  display: inline-block;
+  text-align: center;
+  max-width: 100%;
+}
+
+.character-info-dialog .el-message-box__title {
+  text-align: center;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  width: 100%;
+}
+
+.character-info-dialog .el-message-box__btns {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+/* 头像预览对话框样式 - 确保居中但不影响按钮 */
+.avatar-preview-dialog {
+  min-width: 350px;
+}
+
+.avatar-preview-dialog .el-message-box__content {
+  padding: 20px;
+  text-align: center;
+}
+
+.avatar-preview-dialog .el-message-box__content > div {
+  display: inline-block;
+  text-align: center;
+  max-width: 100%;
+}
+
+.avatar-preview-dialog .el-message-box__title {
+  text-align: center;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  width: 100%;
+}
+
+.avatar-preview-dialog .el-message-box__btns {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+/* 训练结果对话框样式 */
+.training-result-dialog {
+  min-width: 500px;
+  max-width: 700px;
+}
+
+.training-result-dialog .el-message-box__content {
+  padding: 20px;
+}
+
+.training-result-dialog .el-message-box__title {
+  font-weight: bold;
+  color: #333;
+}
+
+.message-item {
+    margin-bottom: 20px;
+    max-width: 70%;
+}
+
+.message-narrator {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    font-style: italic;
+    margin: 10px 0;
+    max-width: 100%;
+}
+
+.message-character {
+    background: #07c160;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 18px;
+    border-top-left-radius: 5px;
+    float: right;
+}
+
+.message-other {
+    background: white;
+    color: #333;
+    padding: 10px 15px;
+    border-radius: 18px;
+    border-top-right-radius: 5px;
+    float: left;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.message-sender {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.chat-input {
+    padding: 15px;
+    border-top: 1px solid #e6e6e6;
+    background: #fff;
+}
+
+/* 表单样式 */
+.form-container {
+    padding: 30px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-title {
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #333;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #07c160;
+}
+
+.btn-primary {
+    background: #07c160;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    background: #06ad56;
+}
+
+.btn-primary:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .wechat-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: 60px;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 0;
+    }
+
+    .sidebar-item {
+        margin: 10px 0;
+    }
+
+    .conversation-list {
+        width: 100%;
+        height: 200px;
+    }
+}
