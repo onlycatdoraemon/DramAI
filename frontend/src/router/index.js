@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { useAuthStore, useAppStore } from '../store'  // 导入两个 store
+import { useAuthStore, useAppStore } from '../store'
 
 // 懒加载组件
 const Login = () => import('../views/Login.vue')
@@ -80,14 +80,17 @@ const router = createRouter({
 
 // 路由守卫
 router.beforeEach(async (to, from, next) => {
+  // 获取 store 实例（只获取一次）
+  const authStore = useAuthStore()
+  const appStore = useAppStore()
+
   // 1. 处理需要认证的路由
   if (to.meta.requiresAuth) {
-    const authStore = useAuthStore()
     // 检查 token 是否存在
     if (!authStore.token) {
       return next({ name: 'Login' })
     }
-    // 验证 token 有效性（checkAuth 内部会处理无效情况）
+    // 验证 token 有效性（checkAuth 内部使用了缓存，不会每次都发请求）
     const isValid = await authStore.checkAuth()
     if (!isValid) {
       return next({ name: 'Login' })
@@ -95,13 +98,11 @@ router.beforeEach(async (to, from, next) => {
   }
 
   // 2. 处理已登录用户访问登录/注册页
-  const authStore = useAuthStore() // 可复用，但重新获取也无妨
   if (!to.meta.requiresAuth && authStore.token && (to.name === 'Login' || to.name === 'Register')) {
     return next({ name: 'Characters' })
   }
 
   // 3. 检查对话生成状态，防止切换页面
-  const appStore = useAppStore()
   if (appStore.isGenerating && to.name !== 'Conversations') {
     ElMessage.warning('正在生成对话，请稍后再切换页面')
     return next(false) // 阻止导航
