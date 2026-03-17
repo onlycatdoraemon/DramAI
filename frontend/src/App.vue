@@ -11,11 +11,12 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
-import RainbowCatLoading from './components/RainbowCatLoading.vue' // 引入彩虹猫组件
+import RainbowCatLoading from './components/RainbowCatLoading.vue'
+import { useAuthStore } from './store' // 导入 auth store
 
 const router = useRouter()
 const route = useRoute()
@@ -85,6 +86,15 @@ axios.interceptors.response.use(
 watch(() => route.fullPath, () => {
   // 滚动到顶部
   window.scrollTo(0, 0)
+})
+
+// ========== 新增：预热认证缓存 ==========
+onMounted(() => {
+  const authStore = useAuthStore()
+  if (authStore.token) {
+    // 调用 checkAuth 会缓存用户信息，且内部已禁用全局 loading
+    authStore.checkAuth()
+  }
 })
 </script>
 
